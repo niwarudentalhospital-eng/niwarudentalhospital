@@ -127,14 +127,14 @@ dialog::backdrop { background: rgba(20,40,55,.55); }
     <div class="wrap">
       <h2>Book an Appointment</h2>
       <p class="sub">Fill in your details and we will confirm your slot.</p>
-<form class="book" action="https://docs.google.com/forms/d/e/1FAIpQLSeXB2OMB9ka_yLL1heR5A7Kk7YzFmMfN6-6kC86uo_dnyxbug/formResponse" method="POST" target="_blank">
-        <input type="text" name="entry.721238283" placeholder="Full name" required>
-        <input type="tel" name="entry.405458360" placeholder="Phone number" required>
-        <input type="date" name="entry.788259097" required>
-        <select id="treatment" name="entry.291511921" required>
+<form class="book" id="bookingForm">
+        <input type="text" id="pName" placeholder="Full name" required>
+        <input type="tel" id="pPhone" placeholder="Phone number" required>
+        <input type="date" id="pDate" required>
+        <select id="treatment" required>
           <option value="">Select treatment</option>
         </select>
-        <button class="btn btn-blue" type="submit">Request Appointment</button>
+        <button class="btn btn-blue" type="submit">Request Appointment on WhatsApp</button>
       </form>
     </div>
   </section>
@@ -285,6 +285,16 @@ SERVICES.forEach(s => {
 document.getElementById('closeModal').addEventListener('click', () => modal.close());
 document.getElementById('bookFromModal').addEventListener('click', () => modal.close());
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+const WA_NUMBER = "919166982914";
+document.getElementById('bookingForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const name = document.getElementById('pName').value.trim();
+  const phone = document.getElementById('pPhone').value.trim();
+  const date = document.getElementById('pDate').value;
+  const treatment = document.getElementById('treatment').value;
+  const msg = "New appointment request\nName: " + name + "\nPhone: " + phone + "\nPreferred date: " + date + "\nTreatment: " + treatment;
+  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+});
 </script>
 
 </body>
