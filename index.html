@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niwaru Dental Hospital | Jhotwara, Jaipur</title>
+<style>
+:root {
+  --orange: #F7A440;
+  --orange-dark: #E0822A;
+  --blue: #2C7DA0;
+  --blue-dark: #1F5F7A;
+  --bg: #FFF9F3;
+  --card: #FFFFFF;
+  --text: #1D2B36;
+  --muted: #5B6B77;
+  --soft: linear-gradient(135deg, #FFE3C2 0%, #D6ECF5 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--blue); }
+header { background: var(--card); position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; flex-wrap: wrap; gap: 10px; }
+.logo { font-weight: 700; font-size: 1.2rem; color: var(--blue-dark); text-decoration: none; }
+.logo span { color: var(--orange-dark); }
+.nav-links a { margin-left: 18px; color: var(--text); text-decoration: none; font-weight: 500; }
+.nav-links a:hover { color: var(--orange-dark); }
+.hero { background: var(--soft); padding: 70px 0; text-align: center; }
+.hero h1 { font-size: 2.2rem; color: var(--blue-dark); margin-bottom: 14px; }
+.hero p { color: var(--muted); max-width: 640px; margin: 0 auto 26px; }
+.photo-band { height: 320px; background: var(--soft); overflow: hidden; }
+.photo-band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.btn { display: inline-block; background: var(--orange); color: #fff; padding: 12px 26px; border-radius: 30px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; font-size: 1rem; font-family: inherit; }
+.btn:hover { background: var(--orange-dark); }
+.btn-blue { background: var(--blue); }
+.btn-blue:hover { background: var(--blue-dark); }
+section { padding: 60px 0; }
+h2 { text-align: center; color: var(--blue-dark); font-size: 1.8rem; margin-bottom: 10px; }
+.sub { text-align: center; color: var(--muted); margin-bottom: 36px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+.service-card { background: var(--card); border: none; border-radius: 16px; padding: 16px 16px 20px; text-align: left; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.06); transition: transform .2s, box-shadow .2s; font-family: inherit; color: var(--text); }
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(44,125,160,.18); }
+.thumb { height: 150px; border-radius: 12px; background: var(--soft); overflow: hidden; margin-bottom: 14px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.service-card h3 { font-size: 1.05rem; color: var(--blue-dark); margin-bottom: 6px; padding: 0 4px; }
+.service-card p { font-size: .9rem; color: var(--muted); padding: 0 4px; }
+.more { display: inline-block; margin: 10px 4px 0; color: var(--orange-dark); font-weight: 600; font-size: .9rem; }
+.doctor { display: flex; gap: 30px; align-items: center; justify-content: center; flex-wrap: wrap; background: var(--card); border-radius: 20px; padding: 36px; max-width: 800px; margin: 0 auto; box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+.avatar { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--blue)); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2.4rem; font-weight: 700; flex-shrink: 0; }
+.doctor h3 { color: var(--blue-dark); margin-bottom: 6px; }
+.doctor p { color: var(--muted); }
+form.book { background: var(--card); border-radius: 20px; padding: 30px; max-width: 620px; margin: 0 auto; box-shadow: 0 4px 14px rgba(0,0,0,.05); display: grid; gap: 14px; }
+form.book input, form.book select { width: 100%; padding: 12px 14px; border: 1px solid #D5DEE5; border-radius: 10px; font: inherit; background: #fff; }
+form.book input:focus, form.book select:focus { outline: 2px solid var(--blue); border-color: transparent; }
+.contact-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; align-items: start; }
+.contact-info p { margin-bottom: 12px; }
+iframe { width: 100%; height: 320px; border: 0; border-radius: 16px; }
+footer { background: var(--blue-dark); color: #E8F2F7; text-align: center; padding: 26px 0; font-size: .9rem; }
+dialog { border: none; border-radius: 20px; padding: 0; width: min(560px, 92vw); max-height: 88vh; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+dialog::backdrop { background: rgba(20,40,55,.55); }
+.modal-wrap { position: relative; }
+.modal-head { background: linear-gradient(135deg, var(--orange), var(--blue)); color: #fff; padding: 22px 56px 22px 26px; }
+.modal-head h3 { font-size: 1.3rem; }
+.close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; line-height: 1; }
+.modal-body { padding: 22px 26px 10px; overflow-y: auto; max-height: 60vh; }
+.modal-body h4 { color: var(--blue-dark); margin: 14px 0 4px; font-size: 1rem; }
+.modal-body p, .modal-body li { color: var(--muted); }
+.modal-body ul { padding-left: 20px; }
+.who { background: #FFF1E0; border-left: 4px solid var(--orange); padding: 12px 14px; border-radius: 8px; margin: 14px 0; color: var(--text); }
+.modal-foot { padding: 6px 26px 22px; }
+@media (max-width: 600px) { .hero h1 { font-size: 1.7rem; } .nav-links a { margin-left: 12px; } .photo-band { height: 220px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Niwaru <span>Dental</span> Hospital</a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#doctor">Doctor</a>
+      <a href="#book">Book</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Dental Treatment Available at Niwaru Dental Hospital, Jaipur</h1>
+      <p>Gentle, modern dental care for your whole family, from routine checkups to specialised treatments, in Jhotwara, Jaipur.</p>
+      <a class="btn" href="#book">Book Appointment</a>
+    </div>
+  </section>
+
+  <div class="photo-band">
+    <img src="images/clinic.jpg" alt="Niwaru Dental Hospital clinic" onerror="this.style.display='none'">
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Our Dental Services</h2>
+      <p class="sub">Tap any service to learn why it matters and what it can do for you.</p>
+      <div class="grid" id="serviceGrid"></div>
+    </div>
+  </section>
+
+  <section id="doctor">
+    <div class="wrap">
+      <h2>Meet Your Doctor</h2>
+      <p class="sub">Caring for patients in Jhotwara with honest advice and a gentle touch.</p>
+      <div class="doctor">
+        <div class="avatar">KJ</div>
+        <div>
+          <h3>Dr. Krishna Jangid</h3>
+          <p>Dentist, Niwaru Dental Hospital, Jhotwara, Jaipur</p>
+          <p>[Add qualifications and years of experience here]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <h2>Book an Appointment</h2>
+      <p class="sub">Fill in your details and we will confirm your slot.</p>
+      <!-- Replace REPLACE_WITH_FORM_ID and the entry.* names with your own Google Form values -->
+      <form class="book" action="https://docs.google.com/forms/d/e/REPLACE_WITH_FORM_ID/formResponse" method="POST" target="_blank">
+        <input type="text" name="entry.111111111" placeholder="Full name" required>
+        <input type="tel" name="entry.222222222" placeholder="Phone number" required>
+        <input type="date" name="entry.333333333" required>
+        <select id="treatment" name="entry.444444444" required>
+          <option value="">Select treatment</option>
+        </select>
+        <button class="btn btn-blue" type="submit">Request Appointment</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-box">
+      <div class="contact-info">
+        <h2 style="text-align:left">Visit Us</h2>
+        <p class="sub" style="text-align:left; margin-bottom:18px">We are happy to help you.</p>
+        <p><strong>Address:</strong> [Full clinic address], Jhotwara, Jaipur, Rajasthan</p>
+        <p><strong>Phone:</strong> [Phone number]</p>
+        <p><strong>Timings:</strong> [Mon to Sat, 10:00 AM to 8:00 PM]</p>
+        <a class="btn" href="#book">Book Appointment</a>
+      </div>
+      <iframe title="Clinic location map" loading="lazy" src="https://www.google.com/maps?q=Niwaru+Dental+Hospital+Jhotwara+Jaipur&output=embed"></iframe>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Niwaru Dental Hospital, Jhotwara, Jaipur. All rights reserved.</p>
+</footer>
+
+<dialog id="serviceModal">
+  <div class="modal-wrap">
+    <button class="close" id="closeModal" type="button" aria-label="Close">&times;</button>
+    <div class="modal-head"><h3 id="mTitle"></h3></div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-foot"><a class="btn" href="#book" id="bookFromModal">Book Appointment</a></div>
+  </div>
+</dialog>
+
+<script>
+// Photos are loaded from the images/ folder next to index.html. If a photo is missing, the card shows a plain background instead.
+const SERVICES = [
+  { img: "images/checkup.jpg", title: "Checkup and Cleaning",
+    short: "Regular checkups and professional cleaning keep your teeth and gums healthy.",
+    why: "Plaque and tartar build up even with good brushing, and only a dentist can remove hardened tartar.",
+    benefits: ["Removes plaque and tartar", "Finds problems early", "Fresher breath and brighter teeth"],
+    risks: ["Tartar irritates the gums", "Small cavities grow into painful ones", "Gum disease can lead to tooth loss"],
+    who: "Everyone, ideally every six months." },
+  { img: "images/fillings.jpg", title: "Dental Fillings",
+    short: "Fillings repair teeth damaged by cavities and restore their shape and strength.",
+    why: "A cavity is a hole caused by decay. A filling stops the decay from spreading.",
+    benefits: ["Stops decay from spreading", "Restores chewing comfort", "Usually done in one visit"],
+    risks: ["Decay reaches the nerve and causes pain", "The tooth may break", "Infection may need a root canal later"],
+    who: "Anyone with a cavity, tooth sensitivity or a chipped tooth." },
+  { img: "images/rootcanal.jpg", title: "Root Canal Treatment",
+    short: "Root canal treatment saves a badly infected or damaged tooth instead of removing it.",
+    why: "When infection reaches the pulp (the nerve inside the tooth), it causes severe pain and swelling.",
+    benefits: ["Relieves pain", "Saves your natural tooth", "Keeps your bite and nearby teeth in place"],
+    risks: ["Infection can spread to the jaw", "Abscess and swelling", "The tooth may later need extraction"],
+    who: "Patients with severe toothache, lingering sensitivity or a dark, infected tooth." },
+  { img: "images/extraction.jpg", title: "Tooth Extraction",
+    short: "Extraction removes a tooth that cannot be saved, including wisdom teeth.",
+    why: "A tooth that is badly decayed, broken, infected or not growing properly may need to come out.",
+    benefits: ["Ends pain and infection", "Prevents crowding and damage to nearby teeth", "Makes room for implants or dentures if needed"],
+    risks: ["Infection can spread", "Neighbouring teeth can shift", "A stuck wisdom tooth can cause repeated pain and swelling"],
+    who: "Patients with a damaged tooth or a wisdom tooth that is painful, stuck or infected." },
+  { img: "images/implants.jpg", title: "Dental Implants",
+    short: "An implant is a titanium post placed in the jawbone that holds a new, natural-looking tooth.",
+    why: "A missing tooth makes chewing harder and can cause nearby teeth to shift.",
+    benefits: ["Looks and works like a natural tooth", "Helps protect the jawbone from shrinking", "Does not rely on neighbouring teeth"],
+    risks: ["Jawbone loss over time", "Nearby teeth may tilt or move", "Harder and costlier to treat later"],
+    who: "Adults with one or more missing teeth and healthy gums and jawbone. Your dentist will assess this first." },
+  { img: "images/crowns.jpg", title: "Crowns and Bridges",
+    short: "Crowns cover a damaged tooth, and bridges replace one or more missing teeth.",
+    why: "Weak or broken teeth and gaps can cause pain and make eating difficult.",
+    benefits: ["Restores strength and shape", "Improves appearance and speech", "Keeps teeth in their correct position"],
+    risks: ["A broken tooth can crack further", "Gaps let other teeth move", "Biting problems and jaw strain"],
+    who: "People with cracked, heavily filled or missing teeth." },
+  { img: "images/whitening.jpg", title: "Teeth Whitening",
+    short: "Professional whitening lightens stains and discolouration for a brighter smile.",
+    why: "Tea, coffee, smoking and age can stain teeth over time.",
+    benefits: ["A brighter, more confident smile", "Visible results in a short time", "Done safely under supervision"],
+    risks: ["Stains become deeper over time", "Teeth may look uneven in colour", "Sensitivity if whitening is done without advice"],
+    who: "Adults with surface stains who have healthy teeth and gums." },
+  { img: "images/braces.jpg", title: "Braces and Aligners",
+    short: "Braces and clear aligners gently move teeth into a straighter, healthier position.",
+    why: "Crooked or crowded teeth are harder to clean, which raises the risk of decay and gum problems.",
+    benefits: ["Straighter teeth and a better bite", "Easier cleaning and fewer cavities", "A better smile and more confidence"],
+    risks: ["Gum disease in crowded areas", "Bite problems and uneven wear", "Jaw and speech issues in some cases"],
+    who: "Children, teens and adults with crooked teeth, gaps or bite issues." },
+  { img: "images/ulcer.jpg", title: "Mouth Ulcer Treatment",
+    short: "Mouth ulcers are small, painful sores. Most heal on their own, but some need treatment.",
+    why: "An ulcer that lasts more than two weeks, or keeps coming back, needs a dentist's check.",
+    benefits: ["Quick relief from pain", "Finds the cause, such as a sharp tooth or braces rubbing the cheek", "Faster healing"],
+    risks: ["The sore can become infected", "Long-lasting pain and trouble eating", "An underlying condition may go unnoticed"],
+    who: "Anyone with a sore that does not heal within two weeks or keeps returning." },
+  { img: "images/gum.jpg", title: "Gum Treatment",
+    short: "Gum treatment controls infection and inflammation, from early gum problems to advanced gum disease.",
+    why: "Bleeding, swollen or receding gums are early signs of infection that can damage the bone.",
+    benefits: ["Stops bleeding and swelling", "Protects teeth from loosening", "Fresher breath"],
+    risks: ["Gums recede and teeth loosen", "Bone loss around the teeth", "Eventual tooth loss"],
+    who: "Anyone with bleeding gums, bad breath, loose teeth or sensitivity at the gum line." },
+  { img: "images/dentures.jpg", title: "Dentures",
+    short: "Dentures replace missing teeth with a set that restores your smile and chewing.",
+    why: "Missing teeth make it hard to eat, speak clearly and smile with confidence.",
+    benefits: ["Restores chewing and speech", "Supports the cheeks and lips", "An affordable replacement option"],
+    risks: ["Remaining teeth shift", "Facial shape changes over time", "Difficulty eating nutritious food"],
+    who: "Adults who have lost several or all teeth in one or both jaws." },
+  { img: "images/children.jpg", title: "Children's Dental Care",
+    short: "Gentle dental care that helps children build healthy teeth and good habits from an early age.",
+    why: "Baby teeth guide the growth of adult teeth, and early decay can spread quickly in children.",
+    benefits: ["Checks growing teeth and jaw", "Fluoride and sealants protect against cavities", "Builds good brushing and eating habits"],
+    risks: ["Early cavities cause pain and disturbed sleep", "Poor eating and brushing habits", "Alignment and speech issues as teeth grow"],
+    who: "Children from their first tooth onwards, with checkups every six months." }
+];
+
+const grid = document.getElementById('serviceGrid');
+const modal = document.getElementById('serviceModal');
+const mTitle = document.getElementById('mTitle');
+const mBody = document.getElementById('mBody');
+const sel = document.getElementById('treatment');
+
+function listHtml(items) {
+  return '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+}
+
+function openModal(s) {
+  mTitle.textContent = s.title;
+  mBody.innerHTML =
+    '<p>' + s.short + '</p>' +
+    '<h4>Why is it needed?</h4><p>' + s.why + '</p>' +
+    '<h4>Benefits</h4>' + listHtml(s.benefits) +
+    '<h4>Risks of not treating it</h4>' + listHtml(s.risks) +
+    '<div class="who"><strong>Who Can Benefit:</strong> ' + s.who + '</div>';
+  modal.showModal();
+}
+
+SERVICES.forEach(s => {
+  const b = document.createElement('button');
+  b.className = 'service-card';
+  b.type = 'button';
+  b.innerHTML =
+    '<div class="thumb"><img src="' + s.img + '" alt="' + s.title + '" onerror="this.style.display=\'none\'"></div>' +
+    '<h3>' + s.title + '</h3><p>' + s.short + '</p><span class="more">Learn more &rarr;</span>';
+  b.addEventListener('click', () => openModal(s));
+  grid.appendChild(b);
+
+  const o = document.createElement('option');
+  o.value = s.title;
+  o.textContent = s.title;
+  sel.appendChild(o);
+});
+
+document.getElementById('closeModal').addEventListener('click', () => modal.close());
+document.getElementById('bookFromModal').addEventListener('click', () => modal.close());
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+</script>
+
+</body>
+</html>
