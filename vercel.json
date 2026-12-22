@@ -22,7 +22,7 @@
         {
           "key": "Referer-Policy",
           "value": "strict-origin-when-cross-origin"
-        
+        },
       ]
     }
   ]
